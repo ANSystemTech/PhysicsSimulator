@@ -8,38 +8,58 @@ bool equal(double a, double b, double epsilon = 1e-9)
 
 int main()
 {
-	const double gravity{ -9.81 };
-	const double dt{ 0.01 };
+	const double g{ -9.81 };
+	const double dt{ 0.001 };
+	const double p{ 1.225 };
 
 	double check{ 0.0 };
-	double time{ 0.0 };
+	double t{ 0.0 };
 
-	double position{ 0.0 };
-	double velocity{ 0.0 };
+	double h{ 0.0 };
+	double v{ 0.0 };
+	double m{ 0.0 };
+	double C_d{ 0.0 };
+	double A{ 0.0 };
 
 	std::cout << "Starting height: "; 
-	std::cin >> position;
+	std::cin >> h;
 
 	std::cout << "Starting Velocity: ";
-	std::cin >> velocity;
+	std::cin >> v;
 
-	while (position > 0.0)
+	std::cout << "Mass of Object: ";
+	std::cin >> m;
+
+	std::cout << "Drag Coefficient: ";
+	std::cin >> C_d;
+
+	std::cout << "Cross Sectional Area facing air: ";
+	std::cin >> A;
+
+	while (h > 0.0)
 	{
 		if (equal(check, 1.0))
 		{
-			std::cout << "Height: " << position << " Velocity: " << velocity << '\n';
+			std::cout << "Height: " << h << " Velocity: " << v << '\n';
 			check = 0.0;
 		}
 		
-		velocity += gravity * dt;
+		double F_g{ m * g };
+		double F_d{ 0.5 * (p * (v * v) * C_d * A) };
 
-		position += velocity * dt;
+		double F_net{ F_g + F_d };
 
-		time += dt;
+		double a{ F_net / m };
+
+		v = v + (a * dt);
+
+		h = h + (v * dt);
+
+		t += dt;
 		check += dt;
 	}
 
-	std::cout << "Landed at: " << time << " seconds";
+	std::cout << "Landed at: " << t << " seconds";
 
 	return 0;
 }
