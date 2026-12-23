@@ -14,8 +14,14 @@ int main()
 	double check{ 0.0 };
 	double time{ 0.0 };
 
-	double position{ 100.0 };
+	double position{ 0.0 };
 	double velocity{ 0.0 };
+
+	std::cout << "Starting height: "; 
+	std::cin >> position;
+
+	std::cout << "Starting Velocity: ";
+	std::cin >> velocity;
 
 	while (position > 0.0)
 	{
