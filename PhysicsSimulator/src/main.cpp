@@ -6,6 +6,24 @@ bool equal(double a, double b, double epsilon = 1e-9)
 	return std::fabs(a - b) <= epsilon;
 }
 
+struct Vec3
+{
+	double x{};
+	double y{};
+	double z{};
+
+	Vec3 operator+(const Vec3& other) const
+	{
+		return Vec3(x + other.x, y + other.y, z + other.z);
+	}
+};
+
+class RigidBody
+{
+private:
+
+};
+
 int main()
 {
 	const double g{ -9.81 };
