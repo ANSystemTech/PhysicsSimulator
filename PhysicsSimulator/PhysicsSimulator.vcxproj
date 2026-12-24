@@ -20,9 +20,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\PhysicsObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Math.h" />
+    <ClInclude Include="include\PhysicsObject.h" />
     <ClInclude Include="include\Vec3.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

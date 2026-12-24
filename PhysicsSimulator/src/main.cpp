@@ -3,12 +3,6 @@
 #include "../include/Math.h"
 
 
-class RigidBody
-{
-private:
-
-};
-
 int main()
 {
 	const double g{ -9.81 };
