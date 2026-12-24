@@ -45,7 +45,7 @@ struct Vec3
 
 	[[nodiscard]] constexpr friend Vec3 operator/(const Vec3& other, double scalar) noexcept
 	{
-		assert(Math::equal(scalar, 0.0));
+		assert(!Math::equal(scalar, 0.0));
 
 		return Vec3(other.x / scalar, other.y / scalar, other.z / scalar);
 	}
@@ -125,7 +125,7 @@ struct Vec3
 	{
 		double size{ magnitude() };
 
-		if (!Math::equal(size, 0.0))
+		if (Math::equal(size, 0.0))
 		{
 			return Vec3(0, 0, 0);
 		}
