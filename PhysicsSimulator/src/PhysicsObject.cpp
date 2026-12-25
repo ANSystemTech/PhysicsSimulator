@@ -43,3 +43,11 @@ void PhysicsObject::integrate(double dt) noexcept
 	forceAccumulator = Vec3{};
 	torqueAccumulator = Vec3{};
 }
+
+void PhysicsObject::zeroOut()noexcept
+{
+	velocity = Vec3{};
+	forceAccumulator = Vec3{};
+	angularVelocity = Vec3{};
+	torqueAccumulator = Vec3{};
+}

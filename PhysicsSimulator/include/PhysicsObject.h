@@ -75,4 +75,5 @@ public:
 	void applyForceAtPoint(const Vec3& force, const Vec3& offsetFromCenter) noexcept;
 	[[nodiscard]] double getEffectiveArea(const Vec3& airDirection) const noexcept;
 	void integrate(double dt) noexcept;
+	void zeroOut() noexcept;
 };

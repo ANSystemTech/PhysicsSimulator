@@ -21,11 +21,13 @@
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\PhysicsObject.cpp" />
+    <ClCompile Include="src\PhysicsWorld.cpp" />
     <ClCompile Include="src\Planet.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Math.h" />
     <ClInclude Include="include\PhysicsObject.h" />
+    <ClInclude Include="include\PhysicsWorld.h" />
     <ClInclude Include="include\Planet.h" />
     <ClInclude Include="include\Vec3.h" />
   </ItemGroup>
