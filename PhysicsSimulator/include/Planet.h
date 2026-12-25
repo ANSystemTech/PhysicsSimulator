@@ -1,6 +1,6 @@
 #pragma once
 #include "Vec3.h"
-#include <array>
+#include <vector>
 
 struct AtmosphericLayer
 {
@@ -18,22 +18,25 @@ private:
 	double gasConstant{ 287.05287 };
 	double maxAtmosphericAltitude{ 86000.0 };
 
+	int layersAmount{};
+
 	Vec3 baseWind{};
 
-	std::array<AtmosphericLayer, 7> layers{};
+	std::vector<AtmosphericLayer> layers{};
 
 	[[nodiscard]] const AtmosphericLayer& getLayerAt(double altitude) const noexcept;
 
 public:
 
 	constexpr Planet(double surfaceGravityT, double radiusT, double gasConstantT, double maxAltitudeT,
-		const Vec3& baseWindT, const std::array<AtmosphericLayer, 7>& layersT) noexcept
+		const Vec3& baseWindT, const std::vector<AtmosphericLayer>& layersT, int layersAmountT) noexcept
 		: surfaceGravity{ surfaceGravityT }
 		, radius{ radiusT }
 		, gasConstant{ gasConstantT }
 		, maxAtmosphericAltitude{ maxAltitudeT }
 		, baseWind{ baseWindT }
 		, layers{ layersT }
+		, layersAmount{ layersAmountT }
 	{ }
 
 	[[nodiscard]] static Planet createEarth(const Vec3& surfaceWind = Vec3{ 5.0, 0.0, 0.0 }) noexcept;

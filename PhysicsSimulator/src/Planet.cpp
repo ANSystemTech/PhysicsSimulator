@@ -6,8 +6,8 @@
 
 Planet Planet::createEarth(const Vec3& surfaceWind) noexcept
 {
-	constexpr std::array<AtmosphericLayer, 7> layers
-	{ {
+	const std::vector<AtmosphericLayer> layers
+	{ 
 		{ 0.0, 288.15, -0.0065, 101325.00 },
 		{ 11000.0, 216.65, 0.0000, 22632.06 },
 		{ 20000.0, 216.65, 0.0010, 5474.89 },
@@ -15,9 +15,9 @@ Planet Planet::createEarth(const Vec3& surfaceWind) noexcept
 		{ 47000.0, 270.65, 0.0000, 110.91 },
 		{ 51000.0, 270.65, -0.0028, 66.94 },
 		{ 71000.0, 214.65, -0.0020, 3.96 }
-	} };
+	} ;
 
-	return Planet(9.80665, 6371000.0, 287.05287, 86000.0, surfaceWind, layers);
+	return Planet(9.80665, 6371000.0, 287.05287, 86000.0, surfaceWind, layers, 7);
 }
 
 const AtmosphericLayer& Planet::getLayerAt(double altitude) const noexcept
@@ -58,6 +58,11 @@ double Planet::getTemperature(double altitude) const noexcept
 double Planet::getPressure(double altitude) const noexcept
 {
 	if (altitude >= maxAtmosphericAltitude)
+	{
+		return 0.0;
+	}
+
+	if (layersAmount == 0)
 	{
 		return 0.0;
 	}
